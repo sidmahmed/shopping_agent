@@ -110,7 +110,7 @@ OPENAI_API_KEY=your_api_key_here
 # Optional
 OPENAI_BASE_URL=
 DATABASE_URL=sqlite:////tmp/shopping_agent.db
-LLM_MODEL=gpt-4o-mini
+LLM_MODEL=gpt-5
 LLM_TEMPERATURE=0.1
 LLM_MAX_TOKENS=4096
 EMBEDDING_MODEL=text-embedding-3-small

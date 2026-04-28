@@ -223,7 +223,9 @@ def answer_policy_question(question: str) -> dict:
 
     try:
         llm = get_llm()
-        structured_llm = llm.with_structured_output(PolicyAnswer)
+        structured_llm = llm.with_structured_output(PolicyAnswer).with_config(
+            {"tags": ["internal_llm"]}
+        )
         result: PolicyAnswer = structured_llm.invoke(prompt)
         return result.model_dump()
     except Exception as e:

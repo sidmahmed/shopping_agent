@@ -20,7 +20,11 @@ logger = logging.getLogger(__name__)
 def _invoke_structured(schema_class, prompt: str):
     """Invoke LLM with structured output. Returns schema instance."""
     llm = get_llm()
-    return llm.with_structured_output(schema_class).invoke(prompt)
+    return (
+        llm.with_structured_output(schema_class)
+        .with_config({"tags": ["internal_llm"]})
+        .invoke(prompt)
+    )
 
 
 def _fuzzy_name_lookup(llm_name: str, name_map: dict[str, object]) -> object | None:

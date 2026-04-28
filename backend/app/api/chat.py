@@ -72,12 +72,20 @@ async def chat_endpoint(request: ChatRequest):
 
     async def event_stream():
         try:
+            active_tool_calls = 0
+
             async for event in agent.astream_events(
-                input_state, config=config, version="v2"
+                input_state,
+                config=config,
+                version="v2",
+                exclude_tags=["internal_llm"],
             ):
                 kind = event.get("event", "")
 
                 if kind == "on_chat_model_stream":
+                    if active_tool_calls:
+                        continue
+
                     chunk = event.get("data", {}).get("chunk")
                     content = chunk.content if chunk else None
 
@@ -94,12 +102,14 @@ async def chat_endpoint(request: ChatRequest):
                         yield sse("token", content)
 
                 elif kind == "on_tool_start":
+                    active_tool_calls += 1
                     tool_name = event.get("name", "")
                     label = STATUS_LABELS.get(tool_name, "")
                     if label:
                         yield sse("status", label)
 
                 elif kind == "on_tool_end":
+                    active_tool_calls = max(0, active_tool_calls - 1)
                     yield sse("status", "")
                     tool_name = event.get("name", "")
                     event_type = TOOL_EVENT_MAP.get(tool_name)

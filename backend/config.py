@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:////tmp/shopping_agent.db"
-    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_MODEL: str = "gpt-5"
     LLM_TEMPERATURE: float = 0.1
     LLM_MAX_TOKENS: int = 4096
     OPENAI_API_KEY: str | None = None

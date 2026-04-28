@@ -188,7 +188,9 @@ def rerank_with_llm(
     )
 
     llm = get_llm()
-    structured_llm = llm.with_structured_output(RerankResult)
+    structured_llm = llm.with_structured_output(RerankResult).with_config(
+        {"tags": ["internal_llm"]}
+    )
     try:
         result: RerankResult = structured_llm.invoke(prompt)
         # Convert 1-indexed to 0-indexed and filter valid indices
